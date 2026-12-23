@@ -1,0 +1,31 @@
+[package]
+name = "bzshare"
+version = "1.0.0"
+edition = "2021"
+description = "Safe, offline local network folder sharing for Windows teams, studios, and phones"
+
+[dependencies]
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "net", "time", "fs", "io-util", "sync"] }
+tokio-util = { version = "0.7", features = ["io"] }
+axum = { version = "0.7.9", features = ["multipart"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8.5"
+qrcode = "0.14.1"
+chrono = { version = "0.4.38", features = ["serde"] }
+mime_guess = "2.0.5"
+percent-encoding = "2.3.1"
+tao = "0.30.3"
+wry = "0.44.1"
+tray-icon = "0.19.1"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging"
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

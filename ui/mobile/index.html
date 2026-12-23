@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BZShare</title>
+<link rel="stylesheet" href="/m/style.css?v=14">
+</head>
+<body>
+<header class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <button id="btnNavBack" class="nav-back hidden" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Back</span>
+      </button>
+      <div id="navBrand" class="brand">
+        <span class="dot"></span>
+        <span>BZShare</span>
+      </div>
+    </div>
+
+    <div id="navTitle" class="nav-title"></div>
+
+    <button id="btnToggleSmb" class="icon-pill hidden" title="Connect Phone File Manager (SMB)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="6" rx="2"/>
+        <rect x="2" y="14" width="20" height="6" rx="2"/>
+        <line x1="6" y1="7" x2="6.01" y2="7"/>
+        <line x1="6" y1="17" x2="6.01" y2="17"/>
+      </svg>
+      <span>SMB</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="loginCard" class="card pin-card hidden">
+    <h2>Enter Access PIN</h2>
+    <p class="sub">Enter the 4-digit PIN shown on the host PC</p>
+    <input id="pinInput" class="pin-input" type="tel" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off">
+    <button id="btnLogin" class="btn btn-primary btn-block">Unlock Folder</button>
+    <div id="loginErr" class="err-msg"></div>
+  </section>
+
+  <section id="mainView" class="hidden">
+    <div id="smbCard" class="card smb-card hidden">
+      <div class="smb-head">
+        <strong>Cx File Explorer &mdash; Live Fill Guide</strong>
+        <button id="btnCloseSmb" class="btn btn-xs">Close</button>
+      </div>
+      <p class="smb-sub">Open <b>Cx File Explorer</b> &rarr; <b>Network</b> &rarr; <b>New location</b> &rarr; <b>SMB</b> and fill the form exactly like this:</p>
+
+      <div class="cx-dialog" aria-label="Cx File Explorer SMB Form Preview">
+        <div class="cx-title">SMB</div>
+
+        <div class="cx-row cx-required">
+          <span class="cx-label">Host</span>
+          <div class="cx-field">
+            <code id="smbHost"></code>
+            <button class="btn btn-xs btn-copy" data-copy="smbHost">Copy</button>
+          </div>
+        </div>
+
+        <div class="cx-row cx-optional">
+          <span class="cx-label">Port</span>
+          <div class="cx-field cx-placeholder">Leave empty</div>
+        </div>
+
+        <div class="cx-row cx-required">
+          <span class="cx-label">Username</span>
+          <div class="cx-field">
+            <code id="smbUser"></code>
+            <button class="btn btn-xs btn-copy" data-copy="smbUser">Copy</button>
+          </div>
+        </div>
+
+        <div class="cx-row cx-required">
+          <span class="cx-label">Password</span>
+          <div class="cx-field">
+            <code id="smbPass"></code>
+            <button class="btn btn-xs btn-copy" data-copy="smbPass">Copy</button>
+          </div>
+        </div>
+
+        <div class="cx-check-row">
+          <span class="cx-checkbox" aria-hidden="true"></span>
+          <span class="cx-check-text">Anonymous</span>
+          <span class="cx-check-note">Keep unchecked</span>
+        </div>
+
+        <div class="cx-row cx-optional">
+          <span class="cx-label">Domain</span>
+          <div class="cx-field cx-placeholder">Optional (leave empty)</div>
+        </div>
+
+        <div class="cx-row cx-optional">
+          <span class="cx-label">Version</span>
+          <div class="cx-field cx-static">Automatic</div>
+        </div>
+
+        <div class="cx-row cx-optional">
+          <span class="cx-label">Display name</span>
+          <div class="cx-field cx-placeholder">Optional (e.g. BZShare)</div>
+        </div>
+
+        <div class="cx-actions">
+          <span class="cx-cancel">Cancel</span>
+          <span class="cx-ok">OK</span>
+        </div>
+      </div>
+
+      <div class="smb-divider"></div>
+      <div class="smb-row">
+        <span class="smb-key">iOS / URL</span>
+        <code id="smbUrl"></code>
+        <button class="btn btn-xs btn-copy" data-copy="smbUrl">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="upload-banner">
+        <label class="upload-trigger">
+          <span class="upload-label">Upload Files from Phone</span>
+          <span class="upload-sub">Tap to pick photos, videos, PDFs, or any file</span>
+          <input id="filePicker" type="file" multiple class="file-overlay">
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <div class="btn-group">
+          <button id="btnMkdir" class="btn btn-sm">New Folder</button>
+          <a id="btnZipCur" class="btn btn-sm" href="/m/download-zip?path=">Download Folder (.zip)</a>
+        </div>
+        <button id="btnRefresh" class="btn btn-sm">Refresh</button>
+      </div>
+
+      <div id="breadcrumbs" class="breadcrumbs"></div>
+      <div id="upBar" class="progress hidden"><div id="upFill"></div></div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <div id="fileList" class="list"></div>
+  </section>
+</div>
+<script src="/m/app.js?v=14"></script>
+</body>
+</html>
+
+
